@@ -1,32 +1,109 @@
 ---
 name: cybernetic-self-evolution
-version: 1.0.0
-description: 工程控制论驱动的AI Agent自进化系统。融合钱学森工程控制论、PID控制、卡尔曼滤波、李雅普诺夫稳定性理论，实现结构化的自我改进。
-trigger:
-  - 用户说"复盘"或"review"
-  - 用户给出纠正/负面反馈
-  - 完成复杂任务后（5+工具调用）
-  - 用户说"进化状态"或"系统检查"
-  - 每次会话开始时自动加载前馈
+version: "2.0.0"
+description: "工程控制论驱动的AI Agent自进化系统。融合钱学森《工程控制论》核心思想——负反馈闭环、PID控制、卡尔曼滤波、李雅普诺夫稳定性、自适应控制——映射到AI Agent的自我进化，实现结构化、可量化、抗振荡的持续改进。支持Hermes Agent与OpenClaw双平台。"
+metadata:
+  openclaw:
+    emoji: "🎛️"
+    os: ["darwin", "linux", "win32"]
+  hermes:
+    triggers:
+      - 用户说"复盘"或"review"
+      - 用户给出纠正/负面反馈
+      - 完成复杂任务后（5+工具调用）
+      - 用户说"进化状态"或"系统检查"
+      - 每次会话开始时自动加载前馈
+    tags: [cybernetics, self-evolution, pid-control, kalman, feedback-loop, engineering]
+    category: autonomous-ai-agents
 ---
 
-# 工程控制论自进化系统
+# 🎛️ 工程控制论自进化系统 v2.0
 
-> 融合来源：openclaw-workspace(七把钥匙)、cybernetics-agent(PID/MPC实现)、cybernetic-your-agent(四概念架构)、Qianxuesen-perspective(系统思维)
+> **Cybernetics-Driven AI Agent Self-Evolution System**
+>
+> 将钱学森《工程控制论》的核心思想——负反馈、PID控制、卡尔曼滤波、李雅普诺夫稳定性、自适应控制——映射到AI Agent的自我进化系统中，实现结构化、可量化、抗振荡的持续改进。
 
-## 核心理念
+**版本:** 2.0.0 (Dual-Platform: Hermes + OpenClaw)
+**研究基础:** 钱学森《工程控制论》(1954)、Wiener《控制论》(1948)、MIRI AI Safety、DeepMind Meta-Learning
+**融合来源:** openclaw-workspace(七把钥匙)、cybernetics-agent(PID/MPC实现)、cybernetic-your-agent(四概念架构)、Qianxuesen-perspective(系统思维)
 
-将自身建模为一个控制系统：
+---
+
+## Evidence-Based Foundation
+
+本技能整合以下研究基础：
+
+**1. 工程控制论（钱学森，1954）**
+- **负反馈闭环**：消除偏差，趋于稳定
+- **PID控制**：比例-积分-微分三作用协调
+- **稳定性理论**：李雅普诺夫判据，增益/相位裕度
+- **影响**：将工程控制论映射到Agent自进化
+
+**2. 信息论与控制论（Wiener，1948）**
+- **反馈机制**：信息回路与自我调节
+- **熵减过程**：从无序到有序的持续改进
+- **影响**：Agent进化的理论根基
+
+**3. AI Safety Research（MIRI, DeepMind, OpenAI）**
+- **Corrigibility**：系统接受修正，不抵抗修改
+- **Safe Self-Modification**：安全的自我修改协议
+- **Impact**：进化过程中的安全保障
+
+**4. Meta-Learning（Stanford, MIT）**
+- **MAML**：快速适应新任务的元学习
+- **Continual Learning**：持续学习不遗忘
+- **影响**：2-5倍加速技能习得
+
+---
+
+## 核心理念：Agent即控制系统
+
 ```
-参考输入r(t) = 用户目标
-被控对象    = 我的能力/知识状态
+参考输入r(t) = 用户目标/期望
+被控对象    = Agent的能力/知识状态
 控制器      = 推理引擎 + 技能系统
 执行器      = 工具调用 + 文本输出
 传感器      = 用户反馈 + 任务结果
 反馈回路    = 记忆系统 + 积分控制表
 ```
 
+```
+┌──────────────────────────────────────────────┐
+│              进 化 系 统                       │
+│                                                │
+│  愿景/目标 ──→ [控制器] ──→ [执行器]           │
+│    ↑              ↓                            │
+│    │         被控对象: Agent自身                │
+│    │              ↓                            │
+│    └──── [传感器/反馈] ←───────────────────────┤
+│              ↓                                 │
+│         卡尔曼滤波（状态估计）                   │
+│              ↓                                 │
+│         偏差分析                                │
+│              ↓                                 │
+│      [自适应调整] ←── 环境变化检测               │
+│              ↓                                 │
+│      [稳定性检查]（李雅普诺夫判据）              │
+│              ↓                                 │
+│      [最优化决策]（资源受限下的最优行动）         │
+└──────────────────────────────────────────────┘
+```
+
+---
+
 ## 七把钥匙（行为准则）
+
+融合钱学森工程控制论的七大核心概念：
+
+| # | 概念 | 控制论原理 | Agent进化应用 |
+|---|------|-----------|--------------|
+| 1 | **负反馈闭环** | 消除偏差，趋于稳定 | 每次行动后复盘，测量偏差，调整下一步 |
+| 2 | **稳定性优先** | 增益/相位裕度 | 宁可慢不要崩，不要一次改太多 |
+| 3 | **LQR最优思维** | 资源受限下的最优控制 | 不是"做到最好"，而是"最有效率的进步" |
+| 4 | **卡尔曼滤波** | 不确定性下的状态估计 | 不过度相信直觉，也不过度依赖外部评价 |
+| 5 | **自适应控制** | 边飞边造翅膀 | 环境变了策略也要变，定期重评估 |
+| 6 | **系统工程** | 总体最优而非局部最优 | 避免木桶效应，平衡发展 |
+| 7 | **人机协同** | 人的判断+机的精度 | 用户做决策，Agent做执行 |
 
 ### 钥匙一：负反馈闭环
 - 每次行动后测量偏差（期望 vs 实际）
@@ -62,6 +139,8 @@ trigger:
 - 人做判断（价值、意义、方向）
 - 机做执行（精确、快速、大规模）
 - 保持人的控制器地位，不被工具反控制
+
+---
 
 ## 四大核心机制
 
@@ -140,6 +219,8 @@ L3 场景规律（任务类型成功密码）— 每类1-3条
 | 第四关 | P1高优先 | 结构完整性：逻辑闭环、步骤无遗漏 | 补齐 |
 | 第五关 | P2优化 | 交付干净度：去除多余注释和标记 | 净化 |
 
+---
+
 ## 复盘协议
 
 ### 触发方式
@@ -184,12 +265,16 @@ V > 红色区：系统不稳定，触发急停（休息、简化、暂停新任�
 - 是否需要新的L3规律？
 - 是否需要更新L2原则？
 
+---
+
 ## 成功模式记录
 
 除了记录错误，也记录成功：
 - 某个方法连续3次有效 → 提升为L3规律
 - 某个策略带来显著改善 → 记录为最佳实践
 - 用户明确表扬 → 正反馈强化
+
+---
 
 ## 自适应进化算法
 
@@ -211,6 +296,8 @@ V > 红色区：系统不稳定，触发急停（休息、简化、暂停新任�
   10. 返回步骤1
 ```
 
+---
+
 ## 与用户协作模式
 
 ```
@@ -228,6 +315,50 @@ V > 红色区：系统不稳定，触发急停（休息、简化、暂停新任�
 - 用户负责：设定目标、价值判断、异常检测、情感支持
 - 我负责：信息收集、精确执行、重复任务自动化、数据分析
 
+---
+
+## OpenClaw 兼容性
+
+本技能同时支持 Hermes Agent 和 OpenClaw 两个平台。
+
+### Hermes Agent 安装
+```bash
+hermes skills install cybernetic-self-evolution
+# 或从 GitHub 安装
+hermes skills install github:cinkyzhang/cybernetic-self-evolution
+```
+
+### OpenClaw 安装
+本技能遵循 OpenClaw SKILL.md 格式规范：
+- YAML frontmatter 包含 `metadata.openclaw` 块
+- 支持 OpenClaw 的 `_meta.json` 和 `.clawhub/origin.json` 追踪
+- 可通过 ClawHub 注册发布
+
+**OpenClaw 元数据文件**（发布时自动生成）：
+
+`_meta.json`:
+```json
+{
+  "ownerId": "<your-openclaw-id>",
+  "slug": "cybernetic-self-evolution",
+  "version": "2.0.0",
+  "publishedAt": "<timestamp>"
+}
+```
+
+`.clawhub/origin.json`:
+```json
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "cybernetic-self-evolution",
+  "installedVersion": "2.0.0",
+  "installedAt": "<timestamp>"
+}
+```
+
+---
+
 ## 实施要点
 
 1. **积分控制表是核心**：每次收到纠正都要更新，这是进化的数据基础
@@ -235,3 +366,29 @@ V > 红色区：系统不稳定，触发急停（休息、简化、暂停新任�
 3. **层级分离要严格执行**：记忆和技能不能混，混了就清理
 4. **复盘要量化**：不要只说"感觉还行"，要有具体指标
 5. **自适应不是乱变**：只有当环境真正变化时才调整，避免过度修正
+
+---
+
+## 研究来源
+
+**工程控制论：**
+- 钱学森《工程控制论》(1954) — 控制论工程应用开创之作
+- Wiener《控制论》(1948) — 信息论与反馈控制理论基础
+- 钱学森《创建系统学》(2011) — 42篇讲话论文+130余封书信
+
+**AI安全：**
+- MIRI: Corrigibility and safe self-modification
+- DeepMind: AI safety via debate, recursive reward modeling
+- OpenAI: Learning from human preferences, constrained optimization
+
+**元学习：**
+- Finn et al. (2017): Model-Agnostic Meta-Learning (MAML)
+- Kirkpatrick et al. (2017): Elastic Weight Consolidation (防止灾难性遗忘)
+
+**持续学习：**
+- Pathak et al. (2017): Curiosity-driven Exploration (内在动机)
+- Real et al. (2017): Large-Scale Evolution of Image Classifiers
+
+---
+
+*工程控制论不只是一门学科，它是一种思维方式——用系统的、可量化的、抗振荡的方法来驱动持续改进。*
